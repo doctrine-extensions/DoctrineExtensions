@@ -20,6 +20,7 @@ a release.
 ## [Unreleased]
 ### Fixed
 - Tree: Fix `NestedTreeRepository::recover()` with the `treeRootNode` option recovering the given tree when only other trees in the forest are invalid (re-sorting it when `sortByField` is set), and verifying the whole forest instead of only the given tree
+- Translatable: Cast integer identifiers in `TranslationWalker` joins on MySQL to use the translation index
 
 ## [3.22.2] - 2026-09-29
 ### Fixed
