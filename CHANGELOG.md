@@ -18,6 +18,8 @@ a release.
 ---
 
 ## [Unreleased]
+### Fixed
+- Translatable: Cast integer identifiers in `TranslationWalker` joins on MySQL to use the translation index
 
 ## [3.22.2] - 2026-09-29
 ### Fixed

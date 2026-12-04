@@ -14,6 +14,7 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Types\Type;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\Query\AST\DeleteStatement;
@@ -449,7 +450,12 @@ class TranslationWalker extends SqlOutputWalker
             }
         }
 
-        // @TODO may add the same thing for MySQL for performance to match index
+        // cast to string so MySQL can use the foreign key index, ascii avoids collation mismatch
+        if ($this->platform instanceof AbstractMySQLPlatform
+            && in_array($typeFK, [Types::STRING, Types::ASCII_STRING], true)
+            && in_array($typePK, [Types::INTEGER, Types::SMALLINT, Types::BIGINT], true)) {
+            return 'CAST('.$component.' AS CHAR CHARACTER SET ascii)';
+        }
 
         return $component;
     }
