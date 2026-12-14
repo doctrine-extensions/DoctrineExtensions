@@ -17,6 +17,7 @@ use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\Configuration;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Mapping\ClassMetadata as EntityClassMetadata;
 use Doctrine\ORM\Tools\SchemaTool;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\Persistence\Mapping\Driver\MappingDriver;
@@ -116,9 +117,7 @@ class CustomDriver implements MappingDriver
             $id['columnName'] = 'id';
             $id['id'] = true;
 
-            $metadata->setIdGeneratorType(
-                constant('Doctrine\ORM\Mapping\ClassMetadata::GENERATOR_TYPE_AUTO')
-            );
+            $metadata->setIdGeneratorType(EntityClassMetadata::GENERATOR_TYPE_AUTO);
 
             $metadata->mapField($id);
 

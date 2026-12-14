@@ -116,6 +116,15 @@ jobs:
         if: "${{ (matrix.php-version == '7.4' || matrix.php-version == '8.0') && matrix.mongodb-odm != 'legacy' }}"
         run: "composer remove --dev --no-update doctrine/mongodb-odm"
 
+      # Every nesbot/carbon 2.x release is affected by the advisories PKSA-f7y1-63y2-26n7 (CVE-2026-141398)
+      # and PKSA-4m8w-st5d-6d84 (CVE-2026-140253), and their fix is only available in 3.15.2, which requires
+      # PHP ^8.1. Carbon is a dev dependency used only by the test suite, so these advisories are ignored on
+      # PHP < 8.1 to keep installing the 2.x branch there. The remaining advisories are still enforced.
+      # @todo: Remove when support for PHP < 8.1 is dropped.
+      - name: "Ignore Carbon 2.x advisories for PHP < 8.1"
+        if: "${{ matrix.php-version == '7.4' || matrix.php-version == '8.0' }}"
+        run: "composer config audit.ignore --json --merge '[\"PKSA-f7y1-63y2-26n7\", \"PKSA-4m8w-st5d-6d84\"]'"
+
       - name: "Install dependencies with Composer"
         if: "${{ matrix.mongodb-odm != 'legacy' }}"
         uses: "ramsey/composer-install@v4"
