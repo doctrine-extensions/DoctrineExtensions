@@ -73,6 +73,16 @@ final class TranslationWalkerForeignKeyCastTest extends BaseTestCaseORM
                         {
                             return new MySQL80Platform();
                         }
+
+                        /**
+                         * Used by DBAL 3 to detect the platform.
+                         *
+                         * @param string $version
+                         */
+                        public function createDatabasePlatformForVersion($version): AbstractPlatform
+                        {
+                            return new MySQL80Platform();
+                        }
                     };
                 }
             }]);
