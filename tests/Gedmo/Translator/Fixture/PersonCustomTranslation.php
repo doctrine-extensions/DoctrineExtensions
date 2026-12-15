@@ -31,8 +31,6 @@ use Gedmo\Translator\Entity\Translation;
 class PersonCustomTranslation extends Translation
 {
     /**
-     * @var PersonCustom|null
-     *
      * @ORM\ManyToOne(targetEntity="PersonCustom", inversedBy="translations")
      */
     #[ORM\ManyToOne(targetEntity: PersonCustom::class, inversedBy: 'translations')]
