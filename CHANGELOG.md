@@ -18,6 +18,8 @@ a release.
 ---
 
 ## [Unreleased]
+### Fixed
+- Tree: Fix `NestedTreeRepository::recover()` with the `treeRootNode` option recovering the given tree when only other trees in the forest are invalid (re-sorting it when `sortByField` is set), and verifying the whole forest instead of only the given tree
 
 ## [3.22.2] - 2026-09-29
 ### Fixed
