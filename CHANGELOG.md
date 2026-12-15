@@ -18,6 +18,9 @@ a release.
 ---
 
 ## [Unreleased]
+### Added
+- Introduced the `Revisionable` extension as a modern replacement to the `Loggable` extension (#2825)
+
 ### Fixed
 - Tree: Fix `NestedTreeRepository::recover()` with the `treeRootNode` option recovering the given tree when only other trees in the forest are invalid (re-sorting it when `sortByField` is set), and verifying the whole forest instead of only the given tree
 - Translatable: Fix `TranslationWalker` queries not using the translation table index on MySQL and MariaDB when the entity identifier is an integer, which caused a full scan of the translation table for each translated field
