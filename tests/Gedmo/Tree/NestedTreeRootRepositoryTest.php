@@ -562,6 +562,7 @@ final class NestedTreeRootRepositoryTest extends BaseTestCaseORM
         $this->em->clear();
         $fruits = $repo->findOneBy(['title' => 'Fruits']);
 
+        // Sorting by "title" DESC would have moved "Fruits" after "Vegitables" if the valid tree had been recovered
         static::assertSame(2, $fruits->getLeft());
     }
 
