@@ -73,8 +73,8 @@ final class TraitUsageTest extends BaseTestCaseORM
     public function testImmutableTraitMethodsShouldReturnObject(): void
     {
         $sport = new UsingImmutableTrait();
-        static::assertInstanceOf(UsingImmutableTrait::class, $sport->setCreatedAt(new \DateTimeImmutable()));
-        static::assertInstanceOf(UsingImmutableTrait::class, $sport->setUpdatedAt(new \DateTimeImmutable()));
+        static::assertSame($sport, $sport->setCreatedAt(new \DateTimeImmutable()));
+        static::assertSame($sport, $sport->setUpdatedAt(new \DateTimeImmutable()));
     }
 
     protected function getUsedEntityFixtures(): array
