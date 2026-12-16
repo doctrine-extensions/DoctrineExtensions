@@ -10,7 +10,6 @@
 namespace Gedmo\Translatable\Mapping\Event\Adapter;
 
 use Doctrine\Common\Proxy\Proxy;
-use Doctrine\DBAL\Types\Type;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping\ClassMetadata as EntityClassMetadata;
 use Doctrine\ORM\Mapping\ClassMetadataInfo as LegacyEntityClassMetadata;
@@ -243,9 +242,8 @@ final class ORM extends BaseAdapterORM implements TranslatableAdapter
     {
         $em = $this->getObjectManager();
         $meta = $em->getClassMetadata($className);
-        $type = Type::getType($meta->getTypeOfField('foreignKey'));
 
-        switch (Type::lookupName($type)) {
+        switch ($meta->getTypeOfField('foreignKey')) {
             case Types::BIGINT:
             case Types::INTEGER:
             case Types::SMALLINT:
