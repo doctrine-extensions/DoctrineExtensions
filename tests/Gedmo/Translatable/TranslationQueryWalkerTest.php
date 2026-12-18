@@ -714,6 +714,25 @@ final class TranslationQueryWalkerTest extends BaseTestCaseORM
      *
      * @param Query::HYDRATE_OBJECT|Query::HYDRATE_SIMPLEOBJECT $hydrationMode
      */
+    public function testShouldKeepTranslationsForHintedLocale(int $hydrationMode): void
+    {
+        $dql = 'SELECT a FROM '.Article::class.' a';
+        $q = $this->em->createQuery($dql);
+        $q->setHint(Query::HINT_CUSTOM_OUTPUT_WALKER, TranslationWalker::class);
+        $q->setHint(TranslatableListener::HINT_TRANSLATABLE_LOCALE, 'en_us');
+
+        $this->translatableListener->setTranslatableLocale('lt_lt');
+
+        $result = $q->getResult($hydrationMode);
+
+        static::assertSame('Food', $result[0]->getTitle());
+    }
+
+    /**
+     * @dataProvider provideObjectHydrationModes
+     *
+     * @param Query::HYDRATE_OBJECT|Query::HYDRATE_SIMPLEOBJECT $hydrationMode
+     */
     public function testShouldNotReloadTranslationsForMultipleHydratedEntities(int $hydrationMode): void
     {
         $this->populateMore();
