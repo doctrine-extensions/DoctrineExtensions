@@ -11,9 +11,6 @@ parameters:
     bootstrapFiles:
         - tests/bootstrap.php
     treatPhpDocTypesAsCertain: false
-    typeAliases:
-        # Declared on Doctrine\ORM\Mapping\ClassMetadata since ORM 3.8, but missing in the phpstan/phpstan-doctrine stub
-        IndexMapping: 'array{name?: string, columns?: list<string>, fields?: non-empty-list<string>, flags?: array<array-key, mixed>, options?: array<array-key, mixed>}'
     ignoreErrors:
         -
             identifier: trait.unused

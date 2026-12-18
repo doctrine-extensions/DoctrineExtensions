@@ -21,7 +21,7 @@ a release.
 ### Fixed
 - Tree: Fix `NestedTreeRepository::recover()` with the `treeRootNode` option recovering the given tree when only other trees in the forest are invalid (re-sorting it when `sortByField` is set), and verifying the whole forest instead of only the given tree
 - Translatable: Fix `TranslationWalker` queries not using the translation table index on MySQL and MariaDB when the entity identifier is an integer, which caused a full scan of the translation table for each translated field
-- Translatable: Skip re-translation in `postLoad` for entities hydrated through `TranslationWalker` with `doctrine/orm` >= 3.8,
+- Translatable: Fix entities hydrated through `TranslationWalker` being translated again (overwriting the values for the locale requested with the `HINT_TRANSLATABLE_LOCALE` query hint) with `doctrine/orm` >= 3.7.7,
   which dispatches deferred `postLoad` events after hydrator cleanup
 
 ## [3.22.2] - 2026-09-29
