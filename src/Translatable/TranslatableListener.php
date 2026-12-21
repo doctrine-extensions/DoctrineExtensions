@@ -343,7 +343,12 @@ class TranslatableListener extends MappedEventSubscriber
         $configurationLocale = self::$configurations[$this->name][$meta->getName()]['locale'] ?? null;
         if (null !== $configurationLocale) {
             $class = $meta->getReflectionClass();
-            if (!$class->hasProperty($configurationLocale)) {
+            // The property may be a private one declared in a parent class (e.g. a mapped superclass),
+            // which is not visible through the reflection of the child class.
+            while (false !== $class && !$class->hasProperty($configurationLocale)) {
+                $class = $class->getParentClass();
+            }
+            if (false === $class) {
                 throw new RuntimeException("There is no locale or language property ({$configurationLocale}) found on object: {$meta->getName()}");
             }
             $reflectionProperty = $class->getProperty($configurationLocale);
